@@ -1,0 +1,7 @@
+{
+	"_note": "Placeholder numbers, not real prices. Copy to pricing.json and enter your provider's prices per million tokens.",
+	"currency": "USD",
+	"models": {
+		"your-upstream-model-name": { "input": 1.0, "cachedInput": 0.25, "output": 4.0 }
+	}
+}

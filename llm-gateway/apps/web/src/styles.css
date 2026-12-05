@@ -1,0 +1,399 @@
+/* Chart colours are the validated light and dark steps of one palette. */
+:root {
+	color-scheme: light;
+	--page: #f9f9f9;
+	--surface: #ffffff;
+	--text: #191919;
+	--muted: #666666;
+	--grid: #e7e7e7;
+	--axis: #c2c2c2;
+	--border: rgba(11, 11, 11, 0.1);
+	--series-1: #257de0;
+	--series-2: #f47230;
+	--good: #0aac23;
+	--warning: #fbb315;
+	--critical: #dc3c3d;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--page: #0b0b0b;
+		--surface: #191919;
+		--text: #efefef;
+		--muted: #9c9c9c;
+		--grid: #303030;
+		--axis: #474747;
+		--border: rgba(255, 255, 255, 0.1);
+		--series-1: #338ced;
+		--series-2: #e76624;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--text);
+	font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+main {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+
+h1 {
+	font-size: 20px;
+	margin: 0;
+}
+
+h2 {
+	font-size: 14px;
+	margin: 0 0 12px;
+}
+
+p {
+	margin: 0;
+}
+
+header,
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.card-header {
+	margin-bottom: 8px;
+}
+
+.card-header h2 {
+	margin: 0;
+}
+
+.controls {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+button,
+select,
+input,
+textarea {
+	font: inherit;
+	color: inherit;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 12px;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.segmented {
+	display: flex;
+	gap: 4px;
+}
+
+.segmented button[aria-pressed='true'] {
+	background: var(--text);
+	color: var(--surface);
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 16px;
+	min-width: 0;
+}
+
+.card > button {
+	margin-top: 12px;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.small {
+	font-size: 12px;
+}
+
+.banner {
+	border: 1px solid var(--critical);
+	border-radius: 6px;
+	padding: 8px 12px;
+}
+
+.key-form {
+	max-width: 380px;
+	padding-top: 15vh;
+}
+
+.key-form form {
+	display: grid;
+	gap: 12px;
+}
+
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+}
+
+.tile {
+	display: grid;
+	gap: 4px;
+}
+
+.tile strong {
+	font-size: 28px;
+	font-weight: 600;
+}
+
+.charts,
+.pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 16px;
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin-right: 6px;
+}
+
+details {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+details .scroll {
+	max-height: 200px;
+}
+
+.bars {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.bars li {
+	display: grid;
+	grid-template-columns: minmax(90px, 170px) 1fr 48px;
+	align-items: center;
+	gap: 12px;
+}
+
+.bars li > span:first-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bars .track i {
+	display: block;
+	height: 12px;
+	min-width: 2px;
+	background: var(--series-1);
+	border-radius: 0 4px 4px 0;
+}
+
+.bars b {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.scroll {
+	overflow: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	text-align: left;
+	padding: 8px 10px;
+	border-bottom: 1px solid var(--grid);
+	white-space: nowrap;
+}
+
+th {
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.number {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.link {
+	border: 0;
+	padding: 0;
+	background: none;
+	text-decoration: underline;
+}
+
+tr.selected {
+	background: var(--page);
+}
+
+.timeline {
+	margin-top: 16px;
+}
+
+.timeline .scroll {
+	max-height: 420px;
+}
+
+/* Sent size drawn against the full history of the same turn. */
+.share {
+	display: inline-block;
+	width: 80px;
+	height: 8px;
+	margin-right: 8px;
+	background: var(--grid);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.share i {
+	display: block;
+	height: 100%;
+	min-width: 2px;
+	background: var(--series-1);
+}
+
+[hidden] {
+	display: none;
+}
+
+.facts {
+	margin: 0 0 12px;
+}
+
+.facts > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--grid);
+}
+
+.facts dd {
+	margin: 0;
+	text-align: right;
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+}
+
+.chat {
+	list-style: none;
+	margin: 16px 0;
+	padding: 0;
+	display: grid;
+	gap: 16px;
+}
+
+.chat li {
+	display: grid;
+	gap: 6px;
+}
+
+.message {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.message.prompt {
+	justify-self: end;
+	max-width: 80%;
+	background: var(--page);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+.composer {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.composer textarea {
+	flex: 1;
+	min-width: 0;
+	resize: vertical;
+}
+
+.answers {
+	margin-top: 16px;
+}
+
+.answers .message {
+	margin-bottom: 8px;
+}
+
+nav.segmented {
+	flex-wrap: wrap;
+}
+
+.badge i {
+	font-style: normal;
+	margin-right: 4px;
+}
+
+.badge.success i {
+	color: var(--good);
+}
+
+.badge.error i,
+.badge.timeout i {
+	color: var(--critical);
+}
+
+.badge.cancelled i {
+	color: var(--warning);
+}

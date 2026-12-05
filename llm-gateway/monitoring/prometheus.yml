@@ -1,0 +1,25 @@
+# Scrapes the gateway's /metrics endpoint.
+#
+# 1. Put the gateway key (GATEWAY_API_KEY), and nothing else, in monitoring/gateway-key.txt.
+#    That file is ignored by git.
+# 2. From the project folder, run:
+#      prometheus --config.file=monitoring/prometheus.yml --storage.tsdb.path=data/prometheus --web.listen-address=127.0.0.1:9090
+#    The listen address matters: by default Prometheus is reachable from your network.
+# 3. Open http://127.0.0.1:9090 and try queries such as:
+#      sum by (provider, outcome) (gateway_requests_total)
+#      histogram_quantile(0.95, sum by (le, model) (rate(gateway_request_duration_seconds_bucket[5m])))
+#      sum by (model, type) (increase(gateway_tokens_total[1h]))
+
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: llm-gateway
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      # Relative to this file.
+      credentials_file: gateway-key.txt
+    static_configs:
+      # Keep in step with PORT in .env.
+      - targets: ['127.0.0.1:4000']

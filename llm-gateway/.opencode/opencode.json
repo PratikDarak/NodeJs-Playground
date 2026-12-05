@@ -1,0 +1,40 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"model": "gateway/gemini",
+	"providers": {
+		"gateway": {
+			"name": "Local AI Gateway",
+			"package": "@opencode/ai/providers/openai-compatible",
+			"settings": {
+				"baseURL": "http://127.0.0.1:4000/v1",
+				"apiKey": "local-gateway"
+			},
+			"models": {
+				"gemini": {
+					"name": "Gemini through local gateway",
+					"capabilities": {
+						"tools": true,
+						"input": ["text"],
+						"output": ["text"]
+					},
+					"limit": {
+						"context": 128000,
+						"output": 16384
+					}
+				},
+				"openai": {
+					"name": "OpenAI-compatible model through local gateway",
+					"capabilities": {
+						"tools": true,
+						"input": ["text"],
+						"output": ["text"]
+					},
+					"limit": {
+						"context": 128000,
+						"output": 16384
+					}
+				}
+			}
+		}
+	}
+}

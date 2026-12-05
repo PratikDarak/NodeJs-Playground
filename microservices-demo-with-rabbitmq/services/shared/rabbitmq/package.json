@@ -1,0 +1,22 @@
+{
+	"name": "@pratik_darak/rabbitmq",
+	"version": "1.0.0",
+	"description": "Shared RabbitMQ client for microservices",
+	"main": "index.js",
+	"types": "index.d.ts",
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"amqplib": "^0.10.9"
+	},
+	"devDependencies": {
+		"@types/amqplib": "^0.10.8",
+		"@types/node": "^25.2.3",
+		"typescript": "^5.9.3"
+	}
+}
